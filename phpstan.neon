@@ -1,0 +1,20 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+
+parameters:
+    paths:
+        - app/
+        - bootstrap/app.php
+        - config/
+        - database/
+        - routes/
+
+    level: 7
+
+    ignoreErrors:
+        # Used only by the single-file Livewire component
+        # resources/views/pages/settings/⚡profile.blade.php, which PHPStan does not scan.
+        -
+            identifier: trait.unused
+            path: app/Concerns/ProfileValidationRules.php
