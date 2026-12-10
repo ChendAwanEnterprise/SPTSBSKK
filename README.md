@@ -33,6 +33,17 @@ See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for scope, modules, roadmap and o
 
 Local email goes to **Mailpit**: set `MAIL_MAILER=smtp` and use port 1025.
 
+## Directory data (JPN, PPD, schools, sports, PLD)
+
+The 16 JPN are seeded by `php artisan db:seed`. Everything else is imported from Excel or CSV. Each import is a dry run unless you add `--commit`:
+
+```powershell
+php artisan directory:import schools path\to\sekolah.xlsx
+php artisan directory:import schools path\to\sekolah.xlsx --commit
+```
+
+The templates and import rules are in [docs/import-templates](docs/import-templates/README.md).
+
 ## Checks
 
 ```powershell

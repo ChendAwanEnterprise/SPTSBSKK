@@ -1,7 +1,7 @@
 # SPTS/PLD — Development Plan
 
 **Source:** *Laporan Seni Bina & Keperluan Pelayan Sistem SPTS/PLD* v1.0 (24 Nov 2026). Both PDFs in this folder contain the same report.
-**Status of repo:** Phase 0 skeleton in place (Laravel 13 Livewire starter kit, PostgreSQL config, roles, CI). See README.md.
+**Status of repo:** Phase 0 done. Phase 1 in progress: M2 Directory tables and importers done; M1 scoping, M12 Audit and M9 Documents still to do. See docs/reports/ for progress reports.
 **Plan date:** 10 Dec 2026
 
 ---
@@ -121,8 +121,8 @@ Estimates assume 2–3 developers. Adjust after the client decisions in §8.
 - **Deliverable:** running skeleton, agreed ERD, UI wireframes for the 5 role home pages.
 
 ### Phase 1 — Foundation (Week 3–5)
-- M1 Users & Access: auth, roles, scopes, policies, MFA, BM translations.
-- M2 Directory: migrations plus **importers** for JPN/PPD/10,259 schools/sports/619 PLD (CSV/Excel, idempotent, with dedup reports).
+- M1 Users & Access: auth ✅, roles ✅, scopes, policies, MFA enforcement for privileged roles, BM translations.
+- ✅ M2 Directory: tables, 16 JPN seeded, and `directory:import` for PPD/schools/sports/PLD (CSV/Excel, dry run by default, idempotent, all-or-nothing, error report by row). Templates in docs/import-templates/. Still to do: an admin screen for imports and directory browsing.
 - M12 Audit: middleware and model observers from the start.
 - M9 Documents core: storage abstraction (R2/local), presigned uploads, scan pipeline, signed downloads.
 - **Deliverable:** admin can import the directory, create users, and assign roles and scopes; scope tests pass.
